@@ -1,0 +1,195 @@
+/* --- ESTILOS BASE Y LAYOUT --- */
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+header {
+    background-color: #34495e;
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2em;
+}
+
+main {
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 15px 0;
+    background-color: #ecf0f1;
+    color: #7f8c8d;
+    font-size: 0.9em;
+    position: relative;
+    width: 100%;
+}
+
+/* --- ESTILOS DE BOTONES Y NAVEGACIÓN (Movimiento/Transición) --- */
+.navegacion, .navegacion-secundaria {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.boton { 
+    /* Estilos estéticos */
+    background-color: #3498db; 
+    color: white; 
+    padding: 12px 25px; 
+    border-radius: 8px; 
+    text-decoration: none; 
+    font-weight: bold;
+    display: inline-block;
+    box-shadow: 0 4px #2980b9; 
+    cursor: pointer;
+    
+    /* PROPIEDAD DE TRANSICIÓN: Cambio suave en 0.3s al interactuar */
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+/* ESTILO AL INTERACTUAR: Aquí se ve el "movimiento" por la transición */
+.boton:hover { 
+    background-color: #2ecc71; 
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px #27ae60;
+}
+
+
+/* --- ESTILOS PARA LA TABLA (pagina1.html) --- */
+.contenedor-tabla {
+    margin: 40px 0;
+    overflow-x: auto; 
+}
+
+table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin: 20px auto;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+caption {
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #34495e;
+}
+
+thead th {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #ecf0f1; 
+}
+
+tbody tr:hover {
+    background-color: #c8e6c9; 
+    transition: background-color 0.4s ease;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+
+/* --- ESTILOS DE DESCRIPCIONES (index.html) --- */
+.descripcion-contenido {
+    display: flex;
+    gap: 20px;
+    text-align: left;
+}
+
+.descripcion-contenido article {
+    flex: 1;
+    background-color: white;
+    padding: 25px;
+    border-left: 5px solid #3498db;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.descripcion-contenido h3 {
+    color: #e74c3c;
+    border-bottom: 1px dashed #e74c3c;
+    padding-bottom: 5px;
+}
+
+/* ================================================= */
+/* --- NUEVOS ESTILOS PARA PÁGINA 2 (ANIMACIONES) --- */
+/* ================================================= */
+
+/* Definición del Keyframe (Animación-Movimiento) */
+@keyframes card-float {
+    0% { transform: translateY(0); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+    50% { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); }
+    100% { transform: translateY(0); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+}
+
+/* Contenedor de las tarjetas */
+.miembros-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Estilos de cada tarjeta (c. Las imágenes deben tener estilos, animación-movimiento) */
+.member-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 200px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Aplicación de la Animación */
+    animation-name: card-float;
+    animation-duration: 4s; /* Dura 4 segundos */
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite; /* Se repite infinitamente */
+    animation-delay: var(--animation-delay, 0s); /* Usa la variable definida en HTML para el escalonamiento */
+}
+
+.member-card h3 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #34495e;
+}
+
+.member-role {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Estilo de la imagen */
+.member-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Imágenes circulares */
+    object-fit: cover;
+    border: 4px solid #3498db;
+}
